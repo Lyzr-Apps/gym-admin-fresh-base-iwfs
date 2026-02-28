@@ -1,0 +1,44 @@
+{
+  "agent_name": "Expiration Alert Agent",
+  "agent_id": "69a2c636235ba026f0ab6121",
+  "description": "Receives a list of members with expiring plans from the frontend, generates personalized renewal reminder emails, and sends them via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": "string",
+      "totalMembers": "number",
+      "remindersSent": "number",
+      "remindersFailed": "number",
+      "details": [
+        {
+          "memberName": "string",
+          "memberEmail": "string",
+          "planName": "string",
+          "expiryDate": "string",
+          "status": "string",
+          "message": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": "Brief summary of alert execution",
+      "totalMembers": 0,
+      "remindersSent": 0,
+      "remindersFailed": 0,
+      "details": [
+        {
+          "memberName": "Name of the member",
+          "memberEmail": "Email of the member",
+          "planName": "Name of the membership plan",
+          "expiryDate": "Plan expiration date",
+          "status": "sent or failed",
+          "message": "Status message or error detail"
+        }
+      ]
+    }
+  }
+}

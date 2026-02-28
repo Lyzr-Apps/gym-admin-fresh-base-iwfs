@@ -1,0 +1,42 @@
+{
+  "agent_name": "Analytics Assistant Agent",
+  "agent_id": "69a2c61821bc5fff54108a8a",
+  "description": "Answers natural language questions about gym member analytics using member data passed as context from the app API",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "answer": "string",
+      "statistics": [
+        {
+          "label": "string",
+          "value": "string"
+        }
+      ],
+      "insights": [
+        "string"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "answer": "Direct answer to the user's analytics question",
+      "statistics": [
+        {
+          "label": "Statistic label",
+          "value": "Statistic value"
+        }
+      ],
+      "insights": [
+        "sample string"
+      ],
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "agent_name": "Email Campaign Agent",
+  "agent_id": "69a2c636f4fdb137b54567e1",
+  "description": "Receives a list of member emails and campaign details (subject, offer text) from the frontend, personalizes email content per member, and sends bulk emails via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": "string",
+      "totalRecipients": "number",
+      "emailsSent": "number",
+      "emailsFailed": "number",
+      "details": [
+        {
+          "recipientName": "string",
+          "recipientEmail": "string",
+          "status": "string",
+          "message": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": "Brief summary of campaign execution",
+      "totalRecipients": 0,
+      "emailsSent": 0,
+      "emailsFailed": 0,
+      "details": [
+        {
+          "recipientName": "Name of the recipient",
+          "recipientEmail": "Email of the recipient",
+          "status": "sent or failed",
+          "message": "Status message or error detail"
+        }
+      ]
+    }
+  }
+}

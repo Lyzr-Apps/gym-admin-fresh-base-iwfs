@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "agents_created": 3,
+  "agent_ids": {
+    "email_campaign_agent": "69a2c636f4fdb137b54567e1",
+    "expiration_alert_agent": "69a2c636235ba026f0ab6121",
+    "analytics_assistant_agent": "69a2c61821bc5fff54108a8a"
+  },
+  "agents": [
+    {
+      "agent_id": "69a2c636f4fdb137b54567e1",
+      "name": "Email Campaign Agent",
+      "node_id": "email_campaign_agent",
+      "type": "json",
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "capabilities": ["tool_calling"],
+      "response_schema_file": "response_schemas/email_campaign_agent_response.json"
+    },
+    {
+      "agent_id": "69a2c636235ba026f0ab6121",
+      "name": "Expiration Alert Agent",
+      "node_id": "expiration_alert_agent",
+      "type": "json",
+      "tools": ["gmail:GMAIL_SEND_EMAIL"],
+      "capabilities": ["tool_calling"],
+      "response_schema_file": "response_schemas/expiration_alert_agent_response.json"
+    },
+    {
+      "agent_id": "69a2c61821bc5fff54108a8a",
+      "name": "Analytics Assistant Agent",
+      "node_id": "analytics_assistant_agent",
+      "type": "json",
+      "tools": [],
+      "capabilities": ["memory"],
+      "response_schema_file": "response_schemas/analytics_assistant_agent_response.json"
+    }
+  ],
+  "rag_ids": {},
+  "schedules": {}
+}

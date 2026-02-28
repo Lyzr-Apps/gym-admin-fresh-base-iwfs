@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "email_campaign_agent",
+      "type": "Agent",
+      "label": "Email Campaign Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "expiration_alert_agent",
+      "type": "Agent",
+      "label": "Expiration Alert Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "analytics_assistant_agent",
+      "type": "Agent",
+      "label": "Analytics Assistant Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_email_campaign",
+      "type": "Output",
+      "label": "Campaign Results",
+      "nodeCategory": "end"
+    },
+    {
+      "id": "output_expiration_alert",
+      "type": "Output",
+      "label": "Alert Results",
+      "nodeCategory": "end"
+    },
+    {
+      "id": "output_analytics",
+      "type": "Output",
+      "label": "Analytics Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "email_campaign_agent" },
+    { "source": "input_node", "target": "expiration_alert_agent" },
+    { "source": "input_node", "target": "analytics_assistant_agent" },
+    { "source": "email_campaign_agent", "target": "output_email_campaign" },
+    { "source": "expiration_alert_agent", "target": "output_expiration_alert" },
+    { "source": "analytics_assistant_agent", "target": "output_analytics" }
+  ],
+  "agents": [
+    {
+      "node_id": "email_campaign_agent",
+      "agent_id": "69a2c636f4fdb137b54567e1",
+      "name": "Email Campaign Agent",
+      "description": "Receives a list of member emails and campaign details (subject, offer text) from the frontend, personalizes email content per member, and sends bulk emails via Gmail",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "node_id": "expiration_alert_agent",
+      "agent_id": "69a2c636235ba026f0ab6121",
+      "name": "Expiration Alert Agent",
+      "description": "Receives a list of members with expiring plans from the frontend, generates personalized renewal reminder emails, and sends them via Gmail",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.9,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_SEND_EMAIL"],
+          "persist_auth": true
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "node_id": "analytics_assistant_agent",
+      "agent_id": "69a2c61821bc5fff54108a8a",
+      "name": "Analytics Assistant Agent",
+      "description": "Answers natural language questions about gym member analytics using member data passed as context from the app API",
+      "agent_type": "json",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    }
+  ]
+}
